@@ -1,0 +1,172 @@
+import { Callout, Steps } from 'nextra/components'
+
+# Inicio Rápido (5 minutos)
+
+¿Quieres probar GastosAI rápidamente? Esta guía te permite tener la aplicación funcionando en menos de 5 minutos.
+
+<Callout type="info" emoji="⏱️">
+  **Tiempo estimado**: 5 minutos
+  
+  **Pre-requisitos**: Node.js 18+, cuenta GitHub, email válido
+</Callout>
+
+## 🚀 Opción 1: Deploy Instant en Vercel
+
+La forma más rápida de probar GastosAI:
+
+<Steps>
+### Haz clic en Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGrumboy%2Fgastosai&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY,VITE_OPENAI_API_KEY&envDescription=Variables%20necesarias%20para%20GastosAI&envLink=https%3A%2F%2Fdocs.gastosai.com%2Fgetting-started%2Fenvironment-variables)
+
+### Conecta tu GitHub
+
+Autoriza Vercel para acceder a tu cuenta GitHub.
+
+### Configura Variables (Opcional)
+
+Puedes usar nuestro sandbox gratuito o configurar tus propias claves:
+
+```
+VITE_SUPABASE_URL=https://demo.supabase.co
+VITE_SUPABASE_ANON_KEY=demo-key-123
+VITE_OPENAI_API_KEY=demo-openai-key
+```
+
+### ¡Listo!
+
+Tu app estará disponible en `https://tu-proyecto.vercel.app`
+
+</Steps>
+
+---
+
+## 💻 Opción 2: Setup Local Rápido
+
+Si prefieres desarrollo local:
+
+<Steps>
+### Clona e Instala
+
+```bash copy
+git clone https://github.com/Grumboy/gastosai.git
+cd gastosai
+npm install
+```
+
+### Configuración Mínima
+
+```bash copy
+cp .env.example .env.local
+```
+
+Edita `.env.local` con configuración demo:
+
+```bash filename=".env.local"
+# Demo - Solo para testing
+VITE_SUPABASE_URL=https://kqnxrhmgfmavdulqlgsb.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo
+VITE_OPENAI_API_KEY=sk-demo-key-for-testing
+VITE_APP_URL=http://localhost:5173
+```
+
+<Callout type="warning">
+  Esta configuración demo tiene limitaciones. Para uso real, sigue la [Instalación Completa](/getting-started/installation).
+</Callout>
+
+### Ejecutar
+
+```bash copy
+npm run dev
+```
+
+Abre `http://localhost:5173` en tu navegador.
+
+</Steps>
+
+---
+
+## 🧪 Prueba las Funciones Principales
+
+Una vez que tengas GastosAI funcionando:
+
+### 1. 👤 Crea una Cuenta
+- Ve a la página de registro
+- Usa cualquier email válido
+- Completa el onboarding básico
+
+### 2. 📷 Sube tu Primer Recibo
+- Ve a "Gastos" en el menú
+- Arrastra una imagen de recibo
+- Observa cómo la IA extrae los datos automáticamente
+
+### 3. ⚖️ Verifica Cumplimiento AEAT
+- El sistema categorizará el gasto según códigos AEAT
+- Verás el cálculo automático de IVA
+- Revisa la extracción de NIF/CIF del proveedor
+
+### 4. 📊 Genera tu Primer Reporte
+- Ve a "Reportes"
+- Exporta en formato Excel o PDF
+- Observa el formateo profesional para gestorías
+
+---
+
+## 📝 Demos Interactivos
+
+### 📱 Demo Móvil
+Prueba la experiencia móvil:
+- Abre la app en tu smartphone
+- Usa la cámara para capturar recibos
+- Verifica el OCR en tiempo real
+
+### 🤖 Chat con IA
+Prueba nuestro asistente financiero:
+- Ve a la sección "Chat"
+- Pregunta: "*¿Cuánto he gastado este mes en comidas?*"
+- Observa las respuestas contextuales
+
+---
+
+## ⚡ Configuración Instant para Equipos
+
+Si quieres configurar GastosAI para tu equipo rápidamente:
+
+```bash copy
+# Script de setup automatizado
+curl -sSL https://setup.gastosai.com | bash
+```
+
+Este script:
+- ✅ Instala dependencias
+- ✅ Configura Supabase proyecto
+- ✅ Deploy Edge Functions
+- ✅ Crea bucket B2 automaticamente
+- ✅ Configura dominios personalizados
+
+<Callout type="info">
+  El script de setup requiere Docker y cuenta GitHub Pro para organizaciones.
+</Callout>
+
+---
+
+## 🎆 ¡Ya estás listo!
+
+En menos de 5 minutos tienes:
+
+- ✅ **App funcionando** - Frontend + Backend
+- ✅ **Base de datos** - Supabase con RLS
+- ✅ **IA configurada** - OCR para recibos
+- ✅ **Seguridad** - Autenticación y cifrado
+- ✅ **Cumplimiento** - Lógica AEAT integrada
+
+### Siguientes Pasos
+
+1. **[Configuración Avanzada](/getting-started/configuration)** - Para uso en producción
+2. **[Variables de Entorno](/getting-started/environment-variables)** - Personaliza tu instalación
+3. **[Base de Datos](/getting-started/database-setup)** - Schema completo y migraciones
+4. **[Seguridad](/security)** - Configuración empresarial
+
+<Callout type="warning">
+  **Demo vs Producción**: Esta configuración rápida es perfecta para evaluación y desarrollo. Para uso real con clientes, sigue la [Instalación Completa](/getting-started/installation).
+</Callout>
