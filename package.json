@@ -1,0 +1,29 @@
+{
+  "name": "gastosai-docs",
+  "version": "1.0.0",
+  "description": "GastosAI Technical Documentation - AI-powered expense management for Spanish businesses",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.18",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "nextra": "3.0.12",
+    "nextra-theme-docs": "3.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^18",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.18"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
