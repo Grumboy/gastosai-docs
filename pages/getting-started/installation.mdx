@@ -1,0 +1,185 @@
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Instalación
+
+Esta guía te ayudará a configurar GastosAI en tu entorno de desarrollo local.
+
+## Requisitos del Sistema
+
+<Callout type="warning">
+  Asegúrate de tener instalados estos requisitos antes de continuar.
+</Callout>
+
+- **Node.js** 18.0 o superior
+- **npm** o **yarn** (recomendamos npm para evitar conflictos)
+- **Git** para clonar el repositorio
+- Cuenta en **Supabase** (gratis)
+- Clave API de **Azure OpenAI** 
+- Cuenta en **Backblaze B2** (almacenamiento)
+
+## Servicios Externos Necesarios
+
+### 1. Supabase (Base de Datos + Auth)
+1. Crea proyecto en [supabase.com](https://supabase.com)
+2. Anota la `URL` y `anon key` del proyecto
+3. La base de datos se configurará automáticamente con nuestro schema
+
+### 2. Azure OpenAI (OCR + IA)
+1. Crea recurso Azure OpenAI en [portal.azure.com](https://portal.azure.com)
+2. Deploy modelo `gpt-4o-mini` o `gpt-4o`
+3. Anota la clave API y endpoint
+
+### 3. Backblaze B2 (Almacenamiento Cifrado)
+1. Crea cuenta en [backblaze.com](https://backblaze.com/b2)
+2. Crea bucket privado para recibos
+3. Genera `applicationKeyId` y `applicationKey`
+
+## Instalación Paso a Paso
+
+<Steps>
+### Clonar el Repositorio
+
+```bash copy
+git clone https://github.com/Grumboy/gastosai.git
+cd gastosai
+```
+
+### Instalar Dependencias
+
+<Tabs items={['npm', 'yarn']}>
+<Tabs.Tab>
+```bash copy
+npm install
+```
+</Tabs.Tab>
+<Tabs.Tab>
+```bash copy
+yarn install
+```
+</Tabs.Tab>
+</Tabs>
+
+### Configurar Variables de Entorno
+
+Copia el archivo de ejemplo y configura tus claves:
+
+```bash copy
+cp .env.example .env.local
+```
+
+Edita `.env.local` con tus credenciales:
+
+```bash filename=".env.local"
+# Supabase
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# Azure OpenAI
+VITE_OPENAI_API_KEY=sk-proj-...
+VITE_OPENAI_ENDPOINT=https://tu-recurso.openai.azure.com/
+VITE_OPENAI_MODEL=gpt-4o-mini
+
+# Backblaze B2
+VITE_BACKBLAZE_APPLICATION_KEY_ID=K005...
+VITE_BACKBLAZE_APPLICATION_KEY=0005...
+VITE_BACKBLAZE_BUCKET_NAME=gastosai-receipts
+
+# App Config
+VITE_APP_URL=http://localhost:5173
+VITE_ENCRYPTION_ENABLED=true
+```
+
+### Configurar Base de Datos
+
+Ejecuta las migraciones de Supabase:
+
+```bash copy
+npx supabase db reset
+```
+
+<Callout type="info">
+  Esto creará todas las tablas necesarias con RLS habilitado y datos de ejemplo.
+</Callout>
+
+### Iniciar Servidor de Desarrollo
+
+```bash copy
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:5173`
+
+### Verificar Instalación
+
+1. Ve a `http://localhost:5173`
+2. Regístrate con tu email
+3. Sube un recibo de prueba
+4. Verifica que el OCR funciona correctamente
+
+</Steps>
+
+## Estructura del Proyecto
+
+```
+gastosai/
+├── src/
+│   ├── components/       # Componentes React
+│   ├── pages/           # Páginas de la app
+│   ├── hooks/           # Custom hooks
+│   ├── lib/             # Utilidades y configs
+│   │   ├── supabase.ts     # Cliente Supabase
+│   │   ├── openai.ts       # Cliente OpenAI
+│   │   └── encryption.ts   # Cifrado E2E
+│   └── types/           # Tipos TypeScript
+├── supabase/
+│   ├── migrations/      # Schema SQL
+│   ├── functions/       # Edge Functions
+│   └── seed.sql         # Datos iniciales
+└── public/              # Assets estáticos
+```
+
+## Comandos Útiles
+
+```bash
+# Desarrollo
+npm run dev              # Servidor desarrollo
+npm run build            # Build producción
+npm run preview          # Preview build
+
+# Base de datos
+npm run db:reset         # Reiniciar DB
+npm run db:generate      # Generar tipos
+npm run db:deploy        # Deploy migraciones
+
+# Testing
+npm run test             # Tests unitarios
+npm run test:e2e         # Tests E2E
+npm run type-check       # Validar TypeScript
+```
+
+## Solución de Problemas
+
+### Error: "Supabase connection failed"
+- Verifica que `VITE_SUPABASE_URL` sea correcto
+- Asegúrate que el proyecto Supabase esté activo
+- Revisa que `VITE_SUPABASE_ANON_KEY` esté bien copiado
+
+### Error: "OpenAI API key invalid"
+- Verifica que la clave API sea válida en Azure Portal
+- Asegúrate que el modelo esté deployado
+- Revisa los límites de cuota del recurso
+
+### Error: "B2 upload failed"
+- Verifica credenciales de Backblaze B2
+- Asegúrate que el bucket exista y sea privado
+- Revisa permisos del `applicationKey`
+
+<Callout type="info">
+  ¿Tienes problemas? Consulta nuestra [Guía de Solución de Problemas](/troubleshooting) o abre un issue en GitHub.
+</Callout>
+
+## Siguientes Pasos
+
+- [Configuración Avanzada](/getting-started/configuration)
+- [Variables de Entorno](/getting-started/environment-variables)
+- [Configurar Base de Datos](/getting-started/database-setup)
